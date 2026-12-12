@@ -52,7 +52,7 @@ function Websites() {
   ];
 
   return (
-    <Screen label="preview · vrazeal.com" status="LCP 0.9s">
+    <Screen label="preview · vrazeal.in" status="LCP 0.9s">
       <div className="flex h-full flex-col">
         <div className="flex min-h-0 flex-1 flex-col gap-2 p-4">
           <motion.div

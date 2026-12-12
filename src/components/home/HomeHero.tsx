@@ -53,6 +53,7 @@ export function HomeHero() {
       >
         <LightField intensity={0.82} focus={[0.8, 0.66]} />
       </motion.div>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-void/60 sm:hidden" />
       <div aria-hidden className="grid-lines mask-radial pointer-events-none absolute inset-0 opacity-40" />
       {/* Settles the bottom edge into the next section. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-void to-transparent" />
@@ -123,11 +124,10 @@ export function HomeHero() {
           {/* Supporting row */}
           <div className="mt-12 grid grid-cols-12 items-end gap-y-8 border-t border-hair pt-8">
             <motion.p
-              className="col-span-12 max-w-[46ch] text-lead text-smoke md:col-span-6 lg:col-span-5"
+              className="col-span-12 max-w-[46ch] text-lead text-paper md:text-smoke md:col-span-6 lg:col-span-5"
               {...rise(0.75)}
             >
-              A creative and technology studio. We design and engineer websites, custom software and AI
-              systems for ambitious businesses — one team, from first sketch to final deploy.
+              We build storefronts, customer portals and internal tools for businesses with complex workflows.
             </motion.p>
 
             <motion.div
@@ -137,13 +137,13 @@ export function HomeHero() {
               <Button as={Link} href="/contact">
                 Start a project
               </Button>
-              <Button as="a" href="#work" variant="ghost" icon={null}>
+              <Button as="a" href="#featured-work" variant="ghost" icon={null}>
                 See the work
               </Button>
             </motion.div>
 
             <motion.a
-              href="#manifesto"
+              href="#featured-work"
               aria-label="Scroll to explore"
               className="col-span-2 col-start-11 hidden items-center justify-end gap-3 lg:col-span-1 lg:col-start-12 lg:flex"
               {...rise(1)}

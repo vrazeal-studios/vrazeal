@@ -1,8 +1,8 @@
 export const site = {
   name: 'VRAZEAL',
   tagline: 'Creative & Technology Agency',
-  domain: 'vrazeal.com',
-  url: 'https://vrazeal.com',
+  domain: 'vrazeal.in',
+  url: 'https://vrazeal.in',
   email: 'contact@vrazeal.in',
   description:
     'VRAZEAL is a creative and technology agency building custom software, AI-powered systems, and premium digital experiences for ambitious businesses.',

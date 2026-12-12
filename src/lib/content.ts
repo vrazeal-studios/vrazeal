@@ -247,6 +247,104 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+{
+  "id": "the-creative-creeps",
+  "client": "The Creative Creeps",
+  "industry": "Creative studio",
+  "sector": "Branding and creative services",
+  "year": "2026",
+  "title": "A bold digital presence for a creative studio, built around expressive typography and a playful identity.",
+  "problem": "Present the studio’s personality, process and services in one coherent digital experience.",
+  "solution": "A website that brings together a distinctive home page, studio introduction, four-phase process and detailed presentations of six creative services.",
+  "outcome": [
+    {
+      "value": "6",
+      "label": "Service disciplines presented"
+    },
+    {
+      "value": "4",
+      "label": "Phases in the studio process"
+    }
+  ],
+  "stack": [],
+  "visual": "identity",
+  "services": [
+    "Website Development"
+  ],
+  "logo": {
+    "src": "/work/clients/the-creative-creeps.webp",
+    "width": 577,
+    "height": 640
+  },
+  "screens": [
+    {
+      "src": "/work/the-creative-creeps/home.png",
+      "label": "Home",
+      "alt": "The Creative Creeps home website section",
+      "caption": "Home section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/studio-philosophy.png",
+      "label": "Studio philosophy",
+      "alt": "The Creative Creeps studio philosophy website section",
+      "caption": "Studio philosophy section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/process.png",
+      "label": "Process",
+      "alt": "The Creative Creeps process website section",
+      "caption": "Process section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/services.png",
+      "label": "Services",
+      "alt": "The Creative Creeps services website section",
+      "caption": "Services section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/brand-identity.png",
+      "label": "Brand identity",
+      "alt": "The Creative Creeps brand identity website section",
+      "caption": "Brand identity section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/digital-campaigns.png",
+      "label": "Digital campaigns",
+      "alt": "The Creative Creeps digital campaigns website section",
+      "caption": "Digital campaigns section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/web-design-and-development.png",
+      "label": "Web design and development",
+      "alt": "The Creative Creeps web design and development website section",
+      "caption": "Web design and development section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/social-media-management.png",
+      "label": "Social media management",
+      "alt": "The Creative Creeps social media management website section",
+      "caption": "Social media management section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/social-content.png",
+      "label": "Social content",
+      "alt": "The Creative Creeps social content website section",
+      "caption": "Social content section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/packaging-design.png",
+      "label": "Packaging design",
+      "alt": "The Creative Creeps packaging design website section",
+      "caption": "Packaging design section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/about.png",
+      "label": "About",
+      "alt": "The Creative Creeps about website section",
+      "caption": "About section of The Creative Creeps website."
+    }
+  ]
+},
   {
     id: 'flymeds',
     client: 'FlyMeds',
@@ -255,7 +353,7 @@ export const projects: Project[] = [
     logo: { src: '/work/flymeds/logo.png', width: 726, height: 160 },
     sector: 'Online pharmacy & healthcare e-commerce',
     year: '2026',
-    title: 'A full-stack online pharmacy for affordable healthcare across India.',
+    title: 'Patients upload a prescription. A pharmacist reviews it and builds a cart the patient can check out online.',
     problem:
       'Priyanka Generic Medical Store needed to take its pharmacy online across India — making medicine discovery, prescription-based ordering and access to affordable generic alternatives convenient, transparent and secure.',
     solution:
@@ -295,6 +393,47 @@ export const projects: Project[] = [
       { src: '/work/flymeds/admin/marketing.png', label: 'Marketing', caption: 'Traffic, bounce rate and a purchase funnel from product view to order placed, from built-in analytics.', alt: 'FlyMeds admin marketing analytics with purchase funnel' },
       { src: '/work/flymeds/admin/banners.webp', label: 'Homepage banners', caption: 'The marketing team reorders and swaps storefront banners without a deploy.', alt: 'FlyMeds admin homepage banner manager' },
       { src: '/work/flymeds/admin/audit-log.png', label: 'Audit log', caption: 'Every sign-in and change by admins, pharmacists and inventory staff, filterable by user, role and module.', alt: 'FlyMeds admin audit log of staff activity' },
+    ],
+  },
+  {
+    id: 'be-the-change',
+    client: 'Be The Change',
+    industry: 'Skincare & wellness',
+    logo: { src: '/work/clients/be-the-change.webp', width: 384, height: 384 },
+    sector: 'Botanical skincare & home-care e-commerce',
+    year: '2026',
+    title: 'Shoppers can browse the brand’s four product ranges, choose a size and order directly from Be The Change.',
+    problem:
+      'Be The Change, a Hyderabad brand making small-batch skincare, hair care and plant-based household products, needed an online store that felt as considered as its products — and let customers shop the full range directly.',
+    solution:
+      'An editorial e-commerce storefront built in React: curated collections like Best Sellers and New Arrivals, category browsing across skin, lips, hair and home, rich product pages, a wishlist and bag, and customer accounts — all on a separate API that serves the catalogue and product imagery.',
+    outcome: [
+      { value: '37', label: 'Products in the catalogue' },
+      { value: '4', label: 'Ranges — skin, lips, hair and home' },
+    ],
+    stack: ['React', 'Vite', 'React Router', 'REST API', 'Cloudflare'],
+    visual: 'commerce',
+    url: 'https://bethechangeorga.com',
+    services: ['Website Development', 'E-commerce', 'Brand Experience'],
+    status: 'Live',
+    highlights: [
+      'Editorial home page with curated collections',
+      'Shop all with category, range and sort filters',
+      'Product pages with sizes, benefits and how-to-use',
+      'Wishlist, bag and customer sign-in',
+      'Cash on delivery at checkout',
+      'Brand story and contact pages',
+    ],
+    screens: [
+      { src: '/work/be-the-change/home.webp', label: 'Home', caption: 'An editorial first impression — serif type, warm neutrals and the hero product front and centre.', alt: 'Be The Change home page hero with the anti-dandruff shampoo' },
+      { src: '/work/be-the-change/bestsellers.webp', label: 'Best sellers', caption: 'Curated collections put the most-loved products first, with size, price and range on every card.', alt: 'Be The Change best sellers product grid' },
+      { src: '/work/be-the-change/categories.webp', label: 'Categories', caption: 'Four ranges — skincare, lip care, hair care and household — each with its own product count.', alt: 'Be The Change shop by category section' },
+      { src: '/work/be-the-change/shop.webp', label: 'Shop', caption: 'The full collection with category, range and sort filters.', alt: 'Be The Change shop all page with product grid' },
+      { src: '/work/be-the-change/product.webp', label: 'Product', caption: 'Price, size, benefits and how-to-use on one page, with cash on delivery called out up front.', alt: 'Be The Change anti-dandruff shampoo product page' },
+      { src: '/work/be-the-change/ritual.webp', label: 'The ritual', caption: 'A three-step routine — cleanse, treat, nourish — that leads customers into the range.', alt: 'Be The Change three-step ritual section' },
+      { src: '/work/be-the-change/promise.webp', label: 'Our promise', caption: 'The brand’s commitments — fragrance free, dermatologically tested, cruelty free — stated plainly.', alt: 'Be The Change our promise section' },
+      { src: '/work/be-the-change/about.webp', label: 'Our story', caption: 'The brand story, told with the same quiet tone as the products.', alt: 'Be The Change our story page' },
+      { src: '/work/be-the-change/contact.webp', label: 'Contact', caption: 'Customer support details alongside a simple enquiry form.', alt: 'Be The Change contact page with support details and form' },
     ],
   },
 ];
@@ -511,43 +650,31 @@ export type Client = {
   sector: string;
   logo: { src: string; width: number; height: number };
   /** Website screenshot revealed on hover. */
-  preview: string;
+  preview?: string;
   /** Put a white card behind the logo on the dark theme (for dark-ink logos). */
   plate?: boolean;
 };
 
 /**
  * Brands we have worked with, shown around the lead project in the home-page
- * collage. NOTE: the `preview` images are temporary placeholders — replace
- * each with a screenshot of that brand's website (e.g. /work/clients/cibilon-site.webp).
+ * collage.
  */
 export const clients: Client[] = [
+  {
+    name: 'Baby Pearls',
+    sector: 'Brand partner',
+    logo: { src: '/work/clients/baby-pearls.png', width: 210, height: 164 },
+  },
   {
     name: 'Cibilon',
     sector: 'Fintech',
     logo: { src: '/work/clients/cibilon.webp', width: 640, height: 636 },
-    preview: 'https://picsum.photos/seed/vrazeal-cibilon/1600/1000',
     plate: true,
   },
   {
     name: 'Uma Swagruha Foods',
     sector: 'Food & retail',
     logo: { src: '/work/clients/uma-swagruha-foods.webp', width: 634, height: 640 },
-    preview: 'https://picsum.photos/seed/vrazeal-uma/1600/1000',
-    plate: true,
-  },
-  {
-    name: 'The Creative Creeps',
-    sector: 'Creative studio',
-    logo: { src: '/work/clients/the-creative-creeps.webp', width: 577, height: 640 },
-    preview: 'https://picsum.photos/seed/vrazeal-tcc/1600/1000',
-    plate: true,
-  },
-  {
-    name: 'Be The Change',
-    sector: 'Social impact',
-    logo: { src: '/work/clients/be-the-change.webp', width: 384, height: 384 },
-    preview: 'https://picsum.photos/seed/vrazeal-btc/1600/1000',
     plate: true,
   },
 ];

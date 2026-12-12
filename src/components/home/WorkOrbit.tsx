@@ -42,14 +42,13 @@ function brands(): Brand[] {
       sector: project.industry ?? project.sector,
       logo: project.logo,
       preview: project.screens?.[0]?.src,
-      href: `/projects#${project.id}`,
+      href: `/projects/${project.id}`,
     })),
     ...clients.map((client) => ({
       key: client.name,
       name: client.name,
       sector: client.sector,
       logo: client.logo,
-      preview: client.preview,
     })),
   ];
 }
@@ -247,10 +246,7 @@ function Planet({
   const y = useTransform([angle, fly], ([a, f]: number[]) => Math.sin(a) * ry * (1 + (1 - f) * 1.5));
   const depth = useTransform(angle, (a: number) => (Math.sin(a) + 1) / 2); // 0 = back, 1 = front
   const scale = useTransform([depth, fly], ([d, f]: number[]) => (0.78 + d * 0.32) * (0.4 + 0.6 * f));
-  const filter = useTransform(
-    [depth, fly],
-    ([d, f]: number[]) => `blur(${((1 - f) * 10).toFixed(1)}px) brightness(${(0.62 + d * 0.38).toFixed(2)})`,
-  );
+  const filter = useTransform(fly, (f) => `blur(${((1 - f) * 10).toFixed(1)}px)`);
   const zIndex = useTransform(depth, (d: number) => (d > 0.5 ? 30 : 10));
 
   const disc = (
@@ -293,8 +289,8 @@ function Planet({
         x,
         y,
         scale,
-        opacity: fly,
-        filter,
+        opacity: showCard ? 1 : fly,
+        filter: showCard ? 'none' : filter,
         zIndex: showCard ? 50 : zIndex,
         width: size,
         height: size,

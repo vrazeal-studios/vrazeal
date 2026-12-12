@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Use',
   description: `The terms governing use of the ${site.name} website.`,
   robots: { index: true, follow: true },

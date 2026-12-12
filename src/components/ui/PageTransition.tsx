@@ -65,7 +65,7 @@ export function PageTransition() {
       const url = new URL(href, window.location.href);
       // Same page: let in-page anchors (handled by SmoothScroll) work as usual.
       if (url.pathname === window.location.pathname) return;
-      if (reduced) return;
+      if (reduced || url.pathname === '/contact' || url.pathname === '/projects' || url.pathname.startsWith('/projects/')) return;
 
       event.preventDefault();
       pendingPath.current = url.pathname;

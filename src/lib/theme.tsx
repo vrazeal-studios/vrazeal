@@ -11,9 +11,9 @@ const THEME_COLOR: Record<Theme, string> = { dark: '#050506', light: '#F6F6F3' }
 
 /**
  * Runs in <head> before first paint so a returning visitor never sees the
- * wrong theme flash. Dark is the default; a saved choice wins.
+ * wrong theme flash. Light is the default; a saved choice wins.
  */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_KEY}');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_KEY}');document.documentElement.dataset.theme=t==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 type Origin = { x: number; y: number };
 
@@ -24,7 +24,7 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
+  theme: 'light',
   setTheme: () => undefined,
   toggle: () => undefined,
 });
@@ -38,7 +38,7 @@ type ViewTransitionDocument = Document & {
 };
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
 
   // Adopt whatever the head script decided.
   useEffect(() => {

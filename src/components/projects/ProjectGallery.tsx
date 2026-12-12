@@ -5,7 +5,7 @@ import { useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import type { Project, ProjectScreen } from '@/lib/content';
-import { cn } from '@/lib/utils';
+
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -62,7 +62,7 @@ export function ProjectGallery({ project }: { project: Project }) {
   const hidden = rest.length - visible.length;
 
   return (
-    <section className="pt-16 lg:pt-20">
+    <section className="overflow-x-clip pt-16 lg:pt-20">
       <LeadShot shot={lead} />
 
       <div className="shell mt-16 lg:mt-24">
@@ -87,8 +87,8 @@ export function ProjectGallery({ project }: { project: Project }) {
               <Shot
                 key={row.shot.src}
                 shot={row.shot}
-                // Only the first run is staggered; expanded ones come in together.
-                delay={row.i < INITIAL ? row.i * 0.08 : 0}
+                // Neighbouring frames turn toward the centre of their row.
+                direction={row.i % 2 === 0 ? 1 : -1}
               />
             ),
           )}
@@ -151,22 +151,23 @@ function GroupLabel({ label }: { label: string }) {
 function LeadShot({ shot }: { shot: Shot }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
-  const inset = useTransform(scrollYProgress, [0, 1], [14, 0]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const inset = useTransform(scrollYProgress, [0, 0.44], [14, 0]);
   const clipPath = useTransform(inset, (v) => `inset(${v}% ${v * 0.6}% ${v}% ${v * 0.6}% round 24px)`);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
+  const scale = useTransform(scrollYProgress, [0, 0.45, 0.6, 1], [1.18, 1, 1, 1.12]);
+  const y = useTransform(scrollYProgress, [0, 0.45, 0.6, 1], ['5%', '0%', '0%', '-5%']);
 
   return (
     <div ref={ref} className="px-gutter">
       <motion.div
-        className="relative mx-auto aspect-[16/9] w-full max-w-shell overflow-hidden rounded-[24px] border border-paper/10 bg-white"
+        className="motion-reduce:![clip-path:none] motion-reduce:!opacity-100 relative mx-auto aspect-[16/9] w-full max-w-shell overflow-hidden rounded-[24px] border border-paper/10 bg-white"
         style={reduced ? undefined : { clipPath }}
         initial={reduced ? undefined : { opacity: 0 }}
         whileInView={reduced ? undefined : { opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1, ease: EASE }}
       >
-        <motion.div className="absolute inset-0" style={reduced ? undefined : { scale }}>
+        <motion.div className="absolute inset-0 motion-reduce:!transform-none" style={reduced ? undefined : { y, scale }}>
           <Image src={shot.src} alt={shot.alt} fill sizes="100vw" priority className="object-cover object-top" />
         </motion.div>
       </motion.div>
@@ -174,44 +175,51 @@ function LeadShot({ shot }: { shot: Shot }) {
   );
 }
 
-function Shot({ shot, delay }: { shot: Shot; delay: number }) {
+function Shot({ shot, direction }: { shot: Shot; direction: number }) {
+  const frame = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] });
+  // Hold the unaltered screenshot near the centre so interface text is easy to read.
+  const stops = [0, 0.42, 0.6, 1];
+  const frameX = useTransform(scrollYProgress, [0, 0.12, 0.46, 1], [
+    `${-direction * 82}%`, `${-direction * 62}%`, '0%', '0%',
+  ]);
+  const rotateY = useTransform(scrollYProgress, stops, [direction * 12, 0, 0, direction * -5]);
+  const rotateX = useTransform(scrollYProgress, stops, [8, 0, 0, -4]);
+  const frameY = useTransform(scrollYProgress, stops, [32, 0, 0, -16]);
+  const imageY = useTransform(scrollYProgress, stops, ['6%', '0%', '0%', '-5%']);
+  const scale = useTransform(scrollYProgress, stops, [1.16, 1, 1, 1.13]);
 
   return (
-    <motion.figure
-      className="group"
-      initial={reduced ? undefined : { opacity: 0, y: 32 }}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -12% 0px' }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
-    >
-      <div className="overflow-hidden rounded-[18px] border border-paper/10 bg-carbon shadow-[0_40px_100px_-50px_var(--shadow-c)]">
-        <div className="flex items-center gap-3 border-b border-hair px-4 py-3">
-          <span className="flex gap-1.5" aria-hidden>
-            <span className="h-2 w-2 rounded-full bg-paper/15" />
-            <span className="h-2 w-2 rounded-full bg-paper/15" />
-            <span className="h-2 w-2 rounded-full bg-paper/15" />
-          </span>
-          <span className="mx-auto truncate rounded-md bg-paper/[0.05] px-3 py-1 font-mono text-[0.625rem] text-ash">
-            {shot.path}
-          </span>
-          <span className="font-mono text-[0.625rem] text-ash">{String(shot.n).padStart(2, '0')}</span>
-        </div>
-        <div className="relative aspect-[16/9] overflow-hidden bg-white">
-          <Image
-            src={shot.src}
-            alt={shot.alt}
-            fill
-            sizes="(min-width: 1024px) 46vw, 92vw"
-            className="object-cover object-top transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.04]"
-          />
-        </div>
+    <figure>
+      <div ref={frame} style={{ perspective: 1000 }}>
+        <motion.div
+          className="motion-reduce:!transform-none overflow-hidden rounded-[18px] border border-paper/10 bg-carbon shadow-[0_40px_100px_-50px_var(--shadow-c)]"
+          style={reduced ? undefined : { x: frameX, rotateX, rotateY, y: frameY }}
+        >
+          <div className="flex items-center gap-3 border-b border-hair px-4 py-3">
+            <span className="flex gap-1.5" aria-hidden>
+              <span className="h-2 w-2 rounded-full bg-paper/15" />
+              <span className="h-2 w-2 rounded-full bg-paper/15" />
+              <span className="h-2 w-2 rounded-full bg-paper/15" />
+            </span>
+            <span className="mx-auto truncate rounded-md bg-paper/[0.05] px-3 py-1 font-mono text-[0.625rem] text-ash">
+              {shot.path}
+            </span>
+            <span className="font-mono text-[0.625rem] text-ash">{String(shot.n).padStart(2, '0')}</span>
+          </div>
+          <div className="relative aspect-[16/9] overflow-hidden bg-white">
+            <motion.div className="absolute inset-0 motion-reduce:!transform-none" style={reduced ? undefined : { y: imageY, scale }}>
+              <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 1024px) 46vw, 92vw" className="object-cover object-top" />
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
 
       <figcaption className="mt-5">
         <span className="font-mono text-label uppercase text-accent-bright">{shot.label}</span>
         <span className="mt-2 block max-w-[56ch] text-[0.875rem] leading-[1.55] text-smoke">{shot.caption}</span>
       </figcaption>
-    </motion.figure>
+    </figure>
   );
 }

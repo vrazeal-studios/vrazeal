@@ -4,6 +4,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: `How ${site.name} collects, uses, and protects personal information.`,
+  alternates: { canonical: '/privacy' },
   robots: { index: true, follow: true },
 };
 
@@ -25,7 +26,8 @@ export default function PrivacyPage() {
       <p>
         This website has no sign-up, no account system, and no advertising trackers. The only
         personal information we receive is what you choose to send us — your name, email address,
-        and whatever you write — when you contact us at {site.email}.
+        your project details, and any company or phone number you provide. Our contact form uses
+        Resend to email your enquiry to {site.email}. You can also email us directly.
       </p>
 
       <h2>How we use it</h2>
@@ -37,8 +39,8 @@ export default function PrivacyPage() {
 
       <h2>Analytics</h2>
       <p>
-        If analytics are enabled on this site, they are configured to record aggregate page views
-        without cookies and without profiling individual visitors across sites.
+        We use Vercel Web Analytics to count page visits and successful enquiry submissions.
+        The submission event contains no contact details or message text.
       </p>
 
       <h2>Retention</h2>

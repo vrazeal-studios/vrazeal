@@ -24,7 +24,7 @@ export function Preloader() {
     } catch {
       seen = false;
     }
-    if (reduced || seen) {
+    if (reduced || seen || window.location.pathname !== '/') {
       stage.setIntroDone();
       return;
     }
